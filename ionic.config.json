@@ -1,0 +1,7 @@
+{
+  "name": "tp2ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
