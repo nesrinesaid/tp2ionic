@@ -1,0 +1,100 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-button slot="start" fill="clear" (click)="goBack()">
+      <ion-icon name="arrow-back"></ion-icon>
+      <span style="margin-left: 4px;">Back</span>
+    </ion-button>
+    <ion-title>Ajouter un cours</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Ajouter un cours</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <div class="section">
+      <h3>Informations du cours</h3>
+      
+      <ion-item>
+        <ion-label position="stacked">Titre du cours *</ion-label>
+        <ion-input 
+          [(ngModel)]="title" 
+          placeholder="Ex: Next JS"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Auteur *</ion-label>
+        <ion-input 
+          [(ngModel)]="author" 
+          placeholder="Ex: Bart Simpson"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">URL de l'image principale *</ion-label>
+        <ion-input 
+          [(ngModel)]="iconUrl" 
+          type="url"
+          placeholder="https://..."
+          required>
+        </ion-input>
+      </ion-item>
+
+      <div class="icon-preview" *ngIf="iconUrl">
+        <img [src]="iconUrl" alt="Icon preview" onerror="this.style.display='none'">
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Mots-clés</h3>
+      <ion-item>
+        <ion-label position="stacked">Ajouter un mot-clé</ion-label>
+        <ion-input 
+          [(ngModel)]="currentKeyword"
+          (ionInput)="onKeywordInput($event)"
+          placeholder="Ex: component">
+        </ion-input>
+      </ion-item>
+      
+      <div class="keywords-container" *ngIf="keywords.length > 0">
+        <ion-chip *ngFor="let keyword of keywords" (click)="removeKeyword(keyword)">
+          <ion-label>{{ keyword }}</ion-label>
+          <ion-icon name="close"></ion-icon>
+        </ion-chip>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Photos additionnelles</h3>
+      <div class="images-container" *ngIf="additionalImages.length > 0">
+        <div class="image-wrapper" *ngFor="let image of additionalImages; let i = index">
+          <img [src]="image" alt="Additional photo">
+          <ion-button 
+            fill="clear" 
+            class="remove-image-btn"
+            (click)="removeImage(i)">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+      <p *ngIf="additionalImages.length === 0" class="no-photos">Aucune photo ajoutée</p>
+      <ion-button expand="block" (click)="addPhoto()">
+        Ajouter une photo
+      </ion-button>
+    </div>
+
+    <ion-button expand="block" color="primary" (click)="saveCourse()" class="save-btn">
+      Enregistrer le cours
+    </ion-button>
+  </div>
+</ion-content>
+
+
+

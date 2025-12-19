@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-button slot="start" fill="clear" (click)="goBack()">
+      <ion-icon name="arrow-back"></ion-icon>
+      <span style="margin-left: 4px;">Back</span>
+    </ion-button>
+    <ion-title>Details</ion-title>
+    <ion-button slot="end" fill="clear" (click)="deleteCourse()">
+      <ion-icon name="trash"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Details</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container" *ngIf="course">
+    <h2>Details of this course</h2>
+    
+    <div class="course-header">
+      <img [src]="course.icon" [alt]="course.title" class="course-icon-large">
+      <h1>{{ course.title }} By {{ course.author }}</h1>
+    </div>
+
+    <div class="section">
+      <h3>Content of this course</h3>
+      <div class="keywords-container">
+        <ion-chip *ngFor="let keyword of course.keywords">
+          <ion-label>{{ keyword }}</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+
+    <div class="section" *ngIf="course.images && course.images.length > 0">
+      <h3>Images about this course</h3>
+      <div class="images-container">
+        <img 
+          *ngFor="let image of course.images" 
+          [src]="image" 
+          [alt]="course.title"
+          class="course-image">
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+
+

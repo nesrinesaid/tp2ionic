@@ -1,0 +1,24 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AddCoursePage } from './add-course.page';
+
+describe('AddCoursePage', () => {
+  let component: AddCoursePage;
+  let fixture: ComponentFixture<AddCoursePage>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AddCoursePage],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(AddCoursePage);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+

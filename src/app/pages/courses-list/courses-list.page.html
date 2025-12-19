@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Our Catalog</ion-title>
+    <ion-button slot="end" fill="clear" (click)="navigateToAddCourse()">
+      <ion-icon name="add"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Our Catalog</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <h2>We propose these new courses:</h2>
+    <div *ngIf="courses.length === 0" class="empty-state">
+      <p>Aucun cours disponible</p>
+      <ion-button expand="block" (click)="navigateToAddCourse()">
+        Ajouter votre premier cours
+      </ion-button>
+    </div>
+    <ion-list *ngIf="courses.length > 0">
+      <ion-item 
+        *ngFor="let course of courses" 
+        button 
+        (click)="navigateToCourseDetail(course.id)">
+        <img [src]="course.icon" [alt]="course.title" class="course-icon" slot="start">
+        <ion-label>
+          <h2>{{ course.title }}</h2>
+        </ion-label>
+        <ion-icon name="chevron-forward" slot="end"></ion-icon>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>
+
+
